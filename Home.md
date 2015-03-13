@@ -1,0 +1,252 @@
+
+<table cellspacing=0 cellpadding=0 width="100%" border=0 bgcolor="#0099FF">
+ <tr>
+  <td height="17" align=center bgcolor="#000099" class="STYLE1">(C)2008 Gu Zhiji Studio</td>
+ </tr>
+ <tr bordercolor="#666666" bgcolor="#0099FF">
+  <td height="50" bgcolor="#0099FF"><div align="center"><span class="title1">MyASPUploader</span> <span class="title2">Ver 1.4</span></div></td>
+ </tr>
+ <tr><td height="5" bgcolor="0000CC"></td></tr>
+ <tr>
+  <td height="28" bgcolor="#000099"><span class="STYLE2">功能目录</span></td>
+ </tr>
+ <tr>
+  <td align=center>
+
+<table width="100%" border=1 cellpadding=6 cellspacing=0 bordercolor="#000099">
+ <tr>
+  <td width="25%" height="24"><div align="right"><a href="#GetUpload">获取上传数据</a></div></td>
+  <td width="75%">[UploadObj].<font class="a1">GetUpload Data [, MaxSize[, FileTypeLimit]]</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">收到文件的个数</div></td>
+  <td>[UploadObj].<font class="a1">FileCount</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right"><a href="#GetByIndex">通过序列号获取某个文件</a></div></td>
+  <td>[UploadObj].<font class="a1">GetFileByIndex(n)</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">通过表单名称获取某个文件</div></td>
+  <td>[UploadObj].<font class="a1">GetFileByName(s)</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">文件表单的名称</div></td>
+  <td>[FileObj].<font class="a1">FormName</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">文件的类型</div></td>
+  <td>[FileObj].<font class="a1">ContentType</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">文件的完整名称</div></td>
+  <td>[FileObj].<font class="a1">FileName</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">文件的拓展名</div></td>
+  <td>[FileObj].<font class="a1">FileExt</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">文件的大小</div></td>
+  <td>[FileObj].<font class="a1">FileSize</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right"><a href="#FileData">文件的数据</a></div></td>
+  <td>[FileObj].<font class="a1">FileData</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right"><a href="#SaveFile">保存文件</a></div></td>
+  <td>[FileObj].<font class="a1">SaveAs DirName, FileName [, OverWrite]</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">收到表单的个数</div></td>
+  <td>[UploadObj].<font class="a1">FormCount</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right"><a href="#GetByIndex">通过序列号获取某个普通表单</a></div></td>
+  <td>[UploadObj].<font class="a1">GetFormByIndex(n)</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">通过表单名称获取某个普通表单</div></td>
+  <td>[UploadObj].<font class="a1">GetFormByName(s)</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">表单的名称</div></td>
+  <td>[FormObj].<font class="a1">FormName</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">表单的内容</div></td>
+  <td>[FormObj].<font class="a1">FormValue</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right"><a href="#ErrorList">错误号</a></div></td>
+  <td>[UploadObj].<font class="a1">ErrorNumber</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right"><a href="#ErrorList">错误来源</a></div></td>
+  <td>[UploadObj].<font class="a1">ErrorSource</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right"><a href="#ErrorList">错误描述</a></div></td>
+  <td>[UploadObj].<font class="a1">ErrorDescription</font></td>
+ </tr>
+</table>
+
+  </td>
+ </tr>
+ <tr><td height="5" bgcolor="0000CC"></td></tr>
+ <tr>
+  <td height="28" bgcolor="#000099"><a name="GetUpload"><span class="STYLE2">获取上传数据</span></a></td>
+ </tr>
+ <tr>
+  <td align=center>
+
+<table width="100%" border=1 cellpadding=6 cellspacing=0 bordercolor="#000099">
+ <tr><td colspan=3 height="24">[UploadObj].<font class="a1">GetUpload Data [, MaxSize[, FileTypeLimit]]</font></td>
+ </tr>
+ <tr>
+  <td width="16%" height="24"><div align="right">Data</div></td>
+  <td width="16%"><div align="center">数据</div></td>
+  <td width="84%">一般，该参数为：<font class="a1">Request.BinaryRead(Request.TotalBytes)</font></td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">MaxSize</div></td>
+  <td width="16%"><div align="center">数据最大限制</div></td>
+  <td><p>可选参数，必须大于256 byte，单位有byte、KB、MB、GB。没有单位时，默认为byte<br>
+例如：<font class="a1">"5MB"</font>或<font class="a1">5*1024^2</font>(byte)
+   </p>  </td>
+ </tr>
+ <tr>
+  <td height="24"><div align="right">FileTypeLimit</div></td>
+  <td width="16%"><div align="center">文件类型限制</div></td>
+  <td>可选参数，可以用 | \ / ; 来分隔，例如：<font class="a1">"gif|jpg;png/rar\zip"</font></td>
+ </tr>
+</table>  </td>
+ </tr>
+
+ <tr><td height="5" bgcolor="0000CC"></td></tr>
+ <tr>
+  <td height="28" bgcolor="#000099"><a name="GetByIndex"><span class="STYLE2">通过序列号获取某个文件或表单</span></a></td>
+ </tr>
+ <tr>
+  <td align=center>
+
+<table width="100%" border=1 cellpadding=6 cellspacing=0 bordercolor="#000099">
+ <tr>
+  <td height="26" colspan=3>[UploadObj].<font class="a1">GetFileByIndex(n)</font><BR>[UploadObj].<font class="a1">GetFormByIndex(n)</font></td>
+ </tr>
+ <tr>
+  <td width="5%" height="26"><div align="center">n</div></td>
+  <td width="17%"><div align="center">文件或表单序列号</div></td>
+  <td width="78%">从1到文件或表单数量值之间任意一个整数。<BR>例如：<BR><font class="a1">Set FileObj=UploadObj.GetFileByIndex(1)</font><BR><font class="a1">Set FormObj=UploadObj.GetFormByIndex(1)</font></td>
+ </tr>
+</table>
+  </td>
+ </tr>
+ <tr><td height="5" bgcolor="0000CC"></td></tr>
+ <tr>
+  <td height="28" bgcolor="#000099"><a name="FileData"><span class="STYLE2">文件的数据</span></a></td>
+ </tr>
+ <tr>
+  <td align=center>
+
+<table width="100%" border=1 cellpadding=6 cellspacing=0 bordercolor="#000099">
+ <tr>
+  <td height="26">[FileObj].<font class="a1">FileData</font></td>
+ </tr>
+ <tr>
+  <td height="26">写入客户端浏览器<BR><font class="a1">Response.ContentType = Obj.GetFileByName("a").ContentType<BR>Response.BinaryWrite Obj.GetFileByName("a").FileData</font></td>
+ </tr>
+ <tr>
+  <td height="26">存入数据库<BR><font class="a1">rs("FileData").AppendChunk Obj.GetFileByIndex(1).FileData</font></td>
+ </tr>
+</table>
+
+  </td>
+ </tr>
+ <tr><td height="5" bgcolor="0000CC"></td></tr>
+ <tr>
+  <td height="28" bgcolor="#000099"><a name="SaveFile"><span class="STYLE2">保存文件</span></a></td>
+ </tr>
+ <tr>
+  <td align=center>
+
+<table width="100%" border=1 cellpadding=6 cellspacing=0 bordercolor="#000099">
+ <tr>
+  <td height="26" colspan=2>[FileObj].<font class="a1">SaveAs DirName, FileName [, OverWrite]</font></td>
+ </tr>
+ <tr>
+  <td width="10%" height="26"><div align="right">DirName</div></td>
+  <td width="90%">保存的本地文件夹地址，当地址中包含不存在的文件夹时，自动创建</td>
+ </tr>
+ <tr>
+  <td width="10%" height="26"><div align="right">FileName</div></td>
+  <td width="90%">保存文件的名称</td>
+ </tr>
+ <tr>
+  <td height="26"><div align="right">OverWrite</div></td>
+  <td>可选参数，当文件存在时，OverWrite=True时覆盖，否则会自动报错</td>
+ </tr>
+ <tr>
+  <td colspan=2>例如：<font class="a1">[FileObj].SaveAs "D:\www\xx\upload", "a.gif", True</font></td>
+ </tr>
+</table>
+  </td>
+ </tr>
+ <tr><td height="5" bgcolor="0000CC"></td></tr>
+ <tr>
+  <td height="28" bgcolor="#000099"><a name="ErrorList"><span class="STYLE2">错误列表</span></a></td>
+ </tr>
+ <tr>
+  <td align=center>
+
+<table width="100%" border=1 cellpadding=6 cellspacing=0 bordercolor="#000099">
+ <tr>
+  <td width="10%" height="20" align=center><strong>错误码</strong></td>
+  <td width="25%" align=center><strong>错误来源</strong></td>
+  <td width="65%" align=center><strong>错误描述</strong></td>
+ </tr>
+ <tr>
+  <td height="26" align=center>0</td>
+  <td>&nbsp;</td>
+  <td>无错误</td>
+ </tr>
+ <tr>
+  <td height="26" align=center>1</td>
+  <td><div align="center">[UploadObj].<font class="a1">GetFileByName()</font></div></td>
+  <td>找不到此文件，无法获取（会自动报错，导致停止）</td>
+ </tr>
+ <tr>
+  <td height="26" align=center>2</td>
+  <td><div align="center">[UploadObj].<font class="a1">GetFormByName()</font></div></td>
+  <td>找不到此表单，无法获取（会自动报错，导致停止）</td>
+ </tr>
+ <tr>
+  <td height="26" align=center>3</td>
+  <td rowspan=3><div align="center">[UploadObj].<font class="a1">GetUpload()</font></div></td>
+  <td>文件个数为0（不会自动报错）</td>
+ </tr>
+ <tr>
+  <td height="26" align=center>4</td>
+  <td>超过限定的字节（不会自动报错）</td>
+ </tr>
+ <tr>
+  <td height="26" align=center>5</td>
+  <td>存在限定之外的文件类型（不会自动报错）</td>
+ </tr>
+ <tr>
+  <td height="26" align=center>6</td>
+  <td rowspan=2><div align="center">[FileObj].<font class="a1">SaveAs()</font></div></td>
+  <td>该文件已经存在（会自动报错，导致停止）</td>
+ </tr>
+ <tr>
+  <td height="26" align=center>7</td>
+  <td>非法的文件名（会自动报错，导致停止）</td>
+ </tr>
+</table>  </td>
+ </tr>
+ <tr>
+  <td height="17" align=center bgcolor="#000099" class="STYLE1">(C)2008 Gu Zhiji Studio</td>
+ </tr>
+</table>
+
